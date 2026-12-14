@@ -9,10 +9,8 @@ from core.grid_model import create_default_grid, solve_power_flow
 
 
 def get_hourly_factor(node_type, hour):
-    """Returneaza factorul de variatie orara (0-23) specific tipului de nod."""
     if node_type == "solar":
         if 6 <= hour <= 20:
-            # Curba sinusoidala intre rasarit si apus, cu varf la ora 13
             return 1.35 * math.sin(math.pi * (hour - 6) / 14.0)
         return 0.0
 
@@ -46,7 +44,6 @@ def get_hourly_factor(node_type, hour):
 
 
 def _sensor_worker(node, hour, telemetry_queue, semaphore, lock, stats, rng):
-    """Ruleaza pe un thread separat pentru fiecare nod si trimite telemetria in coada."""
     with semaphore:
         time.sleep(rng.uniform(0.002, 0.008))
 
@@ -75,7 +72,6 @@ def _sensor_worker(node, hour, telemetry_queue, semaphore, lock, stats, rng):
 
 
 def collect_telemetry_snapshot(nodes, hour, max_workers=4, seed=None):
-    """Colecteaza in paralel telemetria de la toate nodurile pentru o anumita ora."""
     rng = random.Random(seed)
     telemetry_queue = queue.Queue()
     semaphore = threading.Semaphore(max_workers)
@@ -103,7 +99,6 @@ def collect_telemetry_snapshot(nodes, hour, max_workers=4, seed=None):
 
 
 def simulate_24h(nodes, lines, cos_phi=0.95, max_workers=4, seed=42):
-    """Ruleaza simularea pe 24 de ore folosind colectarea pe thread-uri pentru fiecare ora."""
     start_time = time.perf_counter()
     hourly_data = []
     events = []

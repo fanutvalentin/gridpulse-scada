@@ -185,7 +185,6 @@ def run_monte_carlo_parallel(
 
 
 def run_benchmark(nodes, lines, n_scenarios=4000, worker_counts=(1, 2, 4), cos_phi=0.95):
-    """Compara timpul de executie intre 1 proces  si mai multe procese."""
     results = []
     last_mc = None
     seq_time = None

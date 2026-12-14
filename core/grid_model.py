@@ -28,7 +28,6 @@ class Line:
 
 
 def create_default_grid():
-    """Creeaza o retea electrica inspirata din SEN (8 noduri, 11 linii de 400 kV)."""
     nodes = [
         Node("HIDRO_PF", "Portile de Fier (Hidro)", "hydro", 1050.0, 620.0, 1.5, 2.2),
         Node("TERMO_OLT", "Turceni (Termo)", "thermal", 800.0, 480.0, 3.2, 2.6),
@@ -58,7 +57,6 @@ def create_default_grid():
 
 
 def get_connected_nodes(start_id, lines):
-    """Gaseste toate nodurile conectate la nodul de referinta (BFS)."""
     adj = {}
     for line in lines:
         if not line.active:
@@ -80,22 +78,16 @@ def get_connected_nodes(start_id, lines):
 
 
 def solve_power_flow(nodes, lines, cos_phi=0.95):
-    """
-    Calculeaza circulatia de puteri active (DC Power Flow) si pierderile Joule.
-    Nodul HIDRO_PF joaca rol de nod de echilibru (slack bus).
-    """
     node_map = {n.id: n for n in nodes}
     slack_id = "HIDRO_PF" if "HIDRO_PF" in node_map else nodes[0].id
 
     connected_ids = get_connected_nodes(slack_id, lines)
     isolated_nodes = [n.id for n in nodes if n.id not in connected_ids]
 
-    # Ordonam nodurile conectate a.i nodul de echilibru sa fie pe pozitia 0
     ordered_ids = [slack_id] + [n.id for n in nodes if n.id in connected_ids and n.id != slack_id]
     idx_map = {nid: i for i, nid in enumerate(ordered_ids)}
     m = len(ordered_ids)
 
-    # Injectii de putere (+ pentru productie, - pentru consum)
     p_inject = np.zeros(m)
     total_gen = 0.0
     total_load = 0.0
@@ -132,7 +124,6 @@ def solve_power_flow(nodes, lines, cos_phi=0.95):
     if m > 1:
         theta[1:] = np.linalg.solve(B[1:, 1:], p_inject[1:])
 
-    # fluxurile si pierderile pe fiecare linie
     line_results = []
     total_losses = 0.0
     alerts = []
