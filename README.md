@@ -27,7 +27,7 @@ gridpulse-scada/
 
 ## Instalare și rulare locală
 ```bash
-git clone [https://github.com/fanutvalentin/gridpulse-scada.git](https://github.com/fanutvalentin/gridpulse-scada.git)
+git clone [https://github.com/fanutvalentin/gridpulse-scada.git]
 cd gridpulse-scada
 python -m venv venv
 venv\Scripts\activate
